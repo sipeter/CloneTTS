@@ -1,6 +1,6 @@
 # CloneTTS (Voice Cloning Engine)
 
-🌐 **[English](#english-version)** | **[简体中文](#简体中文版)**
+🌐 **[English](#english-version)** | **[简体中文](#简体中文版)** | 📋 **[功能更新 / Changes](CHANGELOG.md)**
 
 ---
 

@@ -2,6 +2,18 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.1
+
+- 安装包大幅瘦身，精简运行组件并将降噪权重改为按需加载、用完即释。
+- 优化离线解码、声码器与重采样，纯 CPU 合成与参考音降噪明显提速。
+- 高通 NPU 启动加速，推理期常驻内存降低约一半。
+- 修复备份恢复遗漏字段、多语言切换残留与 TalkBack 读屏体验，并修复多项已知问题。
+
+- Reduced app size by streamlining runtime components and loading denoiser weights on demand.
+- Faster offline CPU synthesis, vocoder, and reference audio denoising.
+- Faster Qualcomm NPU startup with ~50% lower resident memory during synthesis.
+- Fixed backup restore fields, bilingual switching, TalkBack accessibility, and other known issues.
+
 ## 0.9.0
 
 - 全新语音前端与端侧神经多音字引擎，多音字准确率与中英混排流畅度大幅提升，优化破折号停顿与段落衔接。

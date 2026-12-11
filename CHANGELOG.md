@@ -2,6 +2,12 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.2
+
+- OpenAI 网络来源新增对话语音（`/v1/chat/completions`）协议支持，可直接接入小米 MiMo 等语音合成服务。
+
+- Added Chat Audio (`/v1/chat/completions`) protocol under OpenAI network sources for Xiaomi MiMo and compatible TTS services.
+
 ## 0.9.1
 
 - 安装包大幅瘦身，精简运行组件并将降噪权重改为按需加载、用完即释。

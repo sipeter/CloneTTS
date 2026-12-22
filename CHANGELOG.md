@@ -2,6 +2,16 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.3
+
+- 支持导入任意长度参考音频，可在全长波形中自由缩放、定位并裁剪所需片段。
+- 参考音频时长上限统一为 10 秒（推荐 3–6 秒），大幅加快长音频导入与解析速度。
+- 新增 TalkBack 读屏专用时间轴跳转与起止点微调控件，优化无障碍选段体验。
+
+- Added support for importing reference audio of any length with a zoomable full-length waveform to locate and trim the exact segment you want.
+- Capped reference clips at 10 seconds (3–6 seconds recommended) with much faster long-audio import and loading.
+- Added TalkBack step controls to jump along long audio and fine-tune start/end points for accessible trimming.
+
 ## 0.9.2
 
 - OpenAI 网络来源新增对话语音（`/v1/chat/completions`）协议支持，可直接接入小米 MiMo 等语音合成服务。

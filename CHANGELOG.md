@@ -2,6 +2,16 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.5
+
+- Pokka Mini 新增离线日语（共支持 8 种语言）
+- 优化连续听书停顿，消除句间过长停顿
+- 优化中文时间与常见多音词读音
+
+- Offline Japanese for Pokka Mini (8 languages total)
+- Smoother pauses during continuous reading
+- Improved Chinese time and polyphone pronunciation
+
 ## 0.9.4
 
 - 新增 Pokka Mini 可选扩展引擎，支持设置内按需在线下载或本地导入，无需参考文本即可克隆音色，支持低延迟流式合成与 7 种语言，与原有标准引擎（CPU / 高通 NPU）共用音色库。

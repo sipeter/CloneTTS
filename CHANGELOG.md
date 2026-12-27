@@ -2,6 +2,18 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.4
+
+- 新增 Pokka Mini 可选扩展引擎，支持设置内按需在线下载或本地导入，无需参考文本即可克隆音色，支持低延迟流式合成与 7 种语言，与原有标准引擎（CPU / 高通 NPU）共用音色库。
+- 新增息屏听书按需后台保活开关，息屏连续朗读更稳定，停止朗读后自动释放。
+- 默认智能忽略偏移的系统默认语速滑条并保留阅读器调速即时生效，支持按需强制锁定本应用语速。
+- 优化参考音频裁剪波形与音色卡片排版，直显生效片段并支持一键恢复原音（保存生效）与试听实时播放进度线，自定义试听页新增多语种快捷文本。
+
+- Added optional Pokka Mini engine (on-demand download or local import) for zero-transcript voice cloning, low-latency streaming synthesis, and 7-language support sharing the same voice library as the standard engine.
+- Added an on-demand screen-off reading keep-alive toggle that stops automatically when playback ends.
+- Automatically ignores skewed system default TTS sliders while keeping reader speed controls responsive, with an optional app-speed lock.
+- Improved reference audio trimming and voice card layout with active-clip waveform view, one-tap original restore (applied on save), live playback progress line, and multilingual audition presets.
+
 ## 0.9.3
 
 - 支持导入任意长度参考音频，可在全长波形中自由缩放、定位并裁剪所需片段。

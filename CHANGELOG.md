@@ -2,6 +2,20 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.6
+
+- 新建远程网络来源默认使用 MP3 省流格式，支持随时切换 WAV
+- 优化自定义试听页与模型管理卡片布局，支持标准、NPU 与 Pokka 三模式直接切换
+- 优化中文括号与短并列顿号朗读停顿，修复部分多音词读音
+- 新增 Pokka 俄语重音优化，支持自动重音与手动重音标注
+- 优化英文界面内置音色展示、推荐标签与降噪选项排版
+
+- New remote TTS sources now default to data-saving MP3 (WAV still selectable)
+- Refined audition sample menu and model cards for direct switching across Standard, NPU, and Pokka
+- Smoother pauses for Chinese parentheses and short lists, plus polyphone refinements
+- Improved Pokka Russian stress with automatic and manual acute-accent support
+- Polished English UI for built-in voices, suggested tags, and noise-reduction controls
+
 ## 0.9.5
 
 - Pokka Mini 新增离线日语（共支持 8 种语言）

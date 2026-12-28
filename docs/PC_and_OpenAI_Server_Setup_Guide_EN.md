@@ -61,7 +61,7 @@ If you want to run **Qwen3-TTS** (10+ languages), **CosyVoice 3**, **VoxCPM 2** 
      - `M5-TTS-GGUF/m5-tts-50m-voiceclone-q8_0.gguf` (895 MB, very fast)
 
 ### 2. Create a Shared Voice Library (`voice-library`)
-Create one folder (e.g., `F:/TTS_Test_Lab/voice-library`). **All cloning models in `audio.cpp` share this single folder**:
+Create one folder (e.g., `C:/tts-server/voice-library`). **All cloning models in `audio.cpp` share this single folder**:
 - Place clean 5–10s reference recordings inside (e.g., `narrator.wav`). **Must be `.wav` format** — `audio.cpp`'s `voice-library` scanner does not recognize `.mp3` files (whereas our official `IndexTTS-Server` supports both `.wav` and `.mp3`).
 - Create a plain UTF-8 text file named exactly `prompt_text` (no `.txt` extension), one line per voice in `voice_id|exact spoken transcript` format:
   ```text
@@ -81,12 +81,12 @@ Create one folder (e.g., `F:/TTS_Test_Lab/voice-library`). **All cloning models 
   "max_loaded_models": 1,
   "ui": true,
   "ui_management": false,
-  "voice_dir": "F:/TTS_Test_Lab/voice-library",
+  "voice_dir": "C:/tts-server/voice-library",
   "models": [
     {
       "id": "qwen3-clone",
       "family": "qwen3_tts",
-      "path": "F:/TTS_Test_Lab/models/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
+      "path": "C:/tts-server/models/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
       "task": "tts",
       "mode": "offline",
       "default_request_options": { "seed": 123 }
@@ -94,7 +94,7 @@ Create one folder (e.g., `F:/TTS_Test_Lab/voice-library`). **All cloning models 
     {
       "id": "cosyvoice-3",
       "family": "cosyvoice3",
-      "path": "F:/TTS_Test_Lab/models/cosyvoice3-q8_0.gguf",
+      "path": "C:/tts-server/models/cosyvoice3-q8_0.gguf",
       "task": "clon",
       "mode": "offline",
       "default_request_options": { "seed": 123 }
@@ -102,7 +102,7 @@ Create one folder (e.g., `F:/TTS_Test_Lab/voice-library`). **All cloning models 
     {
       "id": "indextts-2_5",
       "family": "index_tts2",
-      "path": "F:/TTS_Test_Lab/models/index-tts2_5-q8_0.gguf",
+      "path": "C:/tts-server/models/index-tts2_5-q8_0.gguf",
       "task": "tts",
       "mode": "offline",
       "default_request_options": { "seed": 123 }

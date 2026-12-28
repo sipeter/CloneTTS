@@ -11,7 +11,7 @@
 
 > 📅 **Last revised: 2026-12-06** (Updated for CloneTTS 0.9.0 · Bottom-bar-free Voice Hall / Native 24 kHz reference audio / On-device neural polyphone engine / Dedicated speed-test & live RTF capsule / 4-group Settings / Qualcomm NPU & V81 2-bucket loading / 3 Remote Sources including Azure Speech / Play Asset Delivery)
 
-Welcome to **CloneTTS**! CloneTTS is a native Android zero-shot voice-cloning Text-to-Speech (TTS) engine and voice manager that runs completely offline on your phone — and also supports connecting to remote PC servers, OpenAI-compatible backends, and Microsoft Azure Speech. Provide just a few seconds of clean speech to clone a custom voice and integrate seamlessly with reading apps such as **Legado** or any Android System TTS reader.
+Welcome to **CloneTTS**! CloneTTS is a native Android offline Text-to-Speech (TTS) engine and custom voice manager that runs completely locally on your phone — and also supports connecting to remote PC servers, OpenAI-compatible backends, and Microsoft Azure Speech. Provide just a few seconds of your own or authorized clean speech to build a custom offline reading voice and integrate seamlessly with reading apps such as **Legado** or any Android System TTS reader.
 
 ---
 
@@ -159,6 +159,9 @@ A7: Another app is using that port or notification/foreground-service permission
 **Q8: How do I export logs when reporting an issue?**
 A8: Go to **Settings → Engine Acceleration & Speed Test → Export Diagnostic Logs** to package and share logs with one tap. Please include your phone model, CloneTTS version, backend (`NPU` / `CPU` / remote source), and integration mode (System TTS / Legado HTTP).
 
+**Q9: Why do some domestic Android phones or messaging apps show a security reminder when sideloading the APK or switching the system TTS engine?**
+A9: CloneTTS is officially distributed via **Google Play** and **GitHub Releases** and is not listed on domestic commercial app stores. Some domestic Android ROMs and social apps trigger generic security alerts for non-store sideloaded apps that register as a system TTS engine or request microphone access. CloneTTS runs locally offline with no ads and no third-party analytics SDKs. If you prefer a store-verified installation without sideload warnings, please install and update via **Google Play**, or use it on a dedicated reading device.
+
 ---
 
 <a name="简体中文"></a>
@@ -167,7 +170,7 @@ A8: Go to **Settings → Engine Acceleration & Speed Test → Export Diagnostic 
 
 > 📅 **最后修订：2026-12-06**（适配 CloneTTS 0.9.0 · 零底栏纯净音色大厅 / 24 kHz 原生参考音 / 端侧神经多音字引擎 / 独立自定义试听与测速 / 4 大分组设置中心 / 高通 NPU 与 V81 两桶加载 / 三大远程来源含微软 Azure Speech / Google Play 独立模型包）
 
-欢迎使用 **CloneTTS**！这是一款运行在 Android 本地（同时支持直连远程 PC、OpenAI 兼容服务与微软 Azure Speech）的零样本语音克隆 TTS 引擎与音色管理工具。只需准备几秒钟的干净参考音频，即可在手机本地离线克隆专属音色，无缝对接「开源阅读（Legado）」及各类系统朗读应用。
+欢迎使用 **CloneTTS**！这是一款运行在 Android 本地（同时支持直连远程 PC、OpenAI 兼容服务与微软 Azure Speech）的离线文本转语音（TTS）引擎与自定义音色管理工具。只需准备几秒钟本人或已获明确授权的干净参考音频，即可在手机本地离线构建专属朗读音色，无缝对接「开源阅读（Legado）」及各类系统朗读应用。
 
 ---
 
@@ -312,3 +315,6 @@ A7：说明当前端口被其他应用占用或前台服务通知权限受限。
 
 **Q8：遇到异常想反馈问题，怎么导出日志？**
 A8：直接进入「设置 → 引擎加速与试听测速 → 导出运行诊断日志」即可一键打包分享；提问时请附上手机型号、CloneTTS 版本号、推理后端（NPU / CPU / 远程源）以及使用方式（系统 TTS / Legado HTTP）。
+
+**Q9：国产安卓手机侧载安装或切换系统默认 TTS 时弹出安全/微信提醒怎么办？**
+A9：CloneTTS 正式发布于 **Google Play** 与 **GitHub Releases**，未上架国内商业应用商店，也未办理国内商业备案。国产系统安装器及部分社交应用对“非国内商店侧载 + 未备案 + 接管系统默认朗读引擎（TTS）/ 录音权限”的应用通常会触发通用安全提醒，属系统常规策略（本软件纯本地离线运行，无广告、无第三方统计 SDK）。如介意此类提示，建议优先通过 **Google Play** 安装更新，或在专用阅读设备/备用机使用。

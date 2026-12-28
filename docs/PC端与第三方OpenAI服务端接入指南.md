@@ -48,11 +48,11 @@ CloneTTS 0.8.0 在保留原有手机端本地离线克隆引擎（CPU / 骁龙 N
    - **IndexTTS 2.5**（`index-tts2_5-q8_0.gguf`，约 3.34 GB，情感与音色还原强）
 
 ### 2. 准备参考音频目录（`voice-library`）
-创建一个文件夹（例如 `F:/TTS_Test_Lab/voice-library`），放入：
-- 参考音频文件：`ln.wav`（**必须为 `.wav` 格式**，`audio.cpp` 的 `voice-library` 目录扫描不识别 `.mp3`；建议 5~10 秒清晰人声。若使用官方 `IndexTTS-Server` 则 `.wav` 与 `.mp3` 均支持）
+创建一个文件夹（例如 `C:/tts-server/voice-library`），放入：
+- 参考音频文件：`narrator.wav`（**必须为 `.wav` 格式**，`audio.cpp` 的 `voice-library` 目录扫描不识别 `.mp3`；建议 5~10 秒清晰人声。若使用官方 `IndexTTS-Server` 则 `.wav` 与 `.mp3` 均支持）
 - 同目录新建纯文本文件 `prompt_text`（无后缀，UTF-8 编码），每行格式为 `音色ID|参考音频对应的真实文本`：
   ```text
-  ln|这里是参考音频里实际说出的那句话。
+  narrator|这里是参考音频里实际说出的那句话。
   ```
 > **实测避坑提示**：`Qwen3-TTS Base`、`M5-TTS` 等上下文续写类克隆模型**高度依赖参考文本准确性**，`voice-library/prompt_text` 中的文字**必须与参考音频实际说的内容逐字一致**；若文本不匹配，`Qwen3-TTS` 会出现明显卡顿跳帧，`M5-TTS` 会出现胡言乱语。如果希望免填参考文本、直接丢音频文件就克隆，推荐优先使用官方配套的 `IndexTTS-Server`。
 
@@ -68,12 +68,12 @@ CloneTTS 0.8.0 在保留原有手机端本地离线克隆引擎（CPU / 骁龙 N
   "max_loaded_models": 1,
   "ui": true,
   "ui_management": false,
-  "voice_dir": "F:/TTS_Test_Lab/voice-library",
+  "voice_dir": "C:/tts-server/voice-library",
   "models": [
     {
       "id": "m5-clone",
       "family": "m5_tts",
-      "path": "F:/TTS_Test_Lab/models/m5-tts-50m-voiceclone-q8_0.gguf",
+      "path": "C:/tts-server/models/m5-tts-50m-voiceclone-q8_0.gguf",
       "task": "clon",
       "mode": "offline",
       "default_request_options": {
@@ -84,7 +84,7 @@ CloneTTS 0.8.0 在保留原有手机端本地离线克隆引擎（CPU / 骁龙 N
     {
       "id": "qwen3-clone",
       "family": "qwen3_tts",
-      "path": "F:/TTS_Test_Lab/models/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
+      "path": "C:/tts-server/models/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
       "task": "tts",
       "mode": "offline",
       "default_request_options": {
@@ -123,7 +123,7 @@ CloneTTS 0.8.0 在保留原有手机端本地离线克隆引擎（CPU / 骁龙 N
    - **返回格式（response_format）**：推荐 `wav`（无损、零解码延迟；也支持 `mp3` 通过系统硬件解码）
    - **API Key**：局域网直连留空即可。
 3. 点击 **测试连接** 确认正常后保存。
-4. 进入该源标签页，点击 **刷新音色** 即可通过 `GET /v1/audio/voices` **自动拉取** `voice-library` 中配置好的全部音色（如 `ln`、`demo`），无需手动逐个填写；同时也支持点击 **添加音色** 手动补充自定义音色 ID，添加或拉取后即可像本地音色一样点击试听、设为默认、在阅读器（Legado / 系统 TTS / HTTP 服务）和多角色配音中使用。
+4. 进入该源标签页，点击 **刷新音色** 即可通过 `GET /v1/audio/voices` **自动拉取** `voice-library` 中配置好的全部音色（如 `narrator`、`demo`），无需手动逐个填写；同时也支持点击 **添加音色** 手动补充自定义音色 ID，添加或拉取后即可像本地音色一样点击试听、设为默认、在阅读器（Legado / 系统 TTS / HTTP 服务）和多角色配音中使用。
 
 ---
 

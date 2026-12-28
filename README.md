@@ -1,4 +1,4 @@
-# CloneTTS (Voice Cloning Engine)
+# CloneTTS (On-Device Offline TTS Engine)
 
 🌐 **[English](#english-version)** | **[简体中文](#简体中文版)** | 📋 **[功能更新 / Changes](CHANGELOG.md)**
 
@@ -6,7 +6,7 @@
 
 ## English Version
 
-CloneTTS is an offline, native Text-to-Speech (TTS) engine for Android devices. It allows you to clone desired voices and use them directly to read books or long texts on your phone — no internet connection required. All inference runs locally on-device.
+CloneTTS is an offline, native Text-to-Speech (TTS) engine for Android devices. It allows you to create custom reference voices and read books or long texts directly on your phone — no internet connection required. All local inference runs strictly on-device.
 
 ### Key Features
 
@@ -31,6 +31,7 @@ CloneTTS is an offline, native Text-to-Speech (TTS) engine for Android devices. 
   - [Reference Audio Guide](docs/CloneTTS%20Reference%20Audio%20Guide.md)
   - [PC & OpenAI-Compatible TTS Server Setup Guide (English)](docs/PC_and_OpenAI_Server_Setup_Guide_EN.md)
   - [PC 端与第三方 OpenAI 服务端接入指南（中文）](docs/PC端与第三方OpenAI服务端接入指南.md)
+- **Note on Sideloading**: Some domestic Android systems or messaging apps may show generic security reminders when sideloading APKs outside local app stores or switching the default system TTS engine. CloneTTS runs locally offline with no ads or third-party analytics SDKs. If you prefer a store-verified installation experience, please install via Google Play.
 
 ### 1. Mandatory Setup: Battery Optimization & Background Execution
 > **CRITICAL! MUST DO!**  
@@ -86,13 +87,12 @@ For reader integration in v0.6.0 and later:
 
 ### 7. Communication & Feedback
 - **Project Homepage**: [https://github.com/sipeter/CloneTTS](https://github.com/sipeter/CloneTTS)
-- **QQ Group 1**: `640190207`
-- **QQ Group 2**: `1083816618`
+- **QQ Group**: `640190207`
 - **Telegram Channel**: [CloneTTS_channel](https://t.me/CloneTTS_channel)
 - **Telegram Group**: [CloneTTS](https://t.me/CloneTTS)
 
 ### 8. Disclaimer
-All local on-device speech synthesis and voiceprint extraction operate strictly offline on your device. When you optionally configure a remote PC or third-party OpenAI-compatible TTS server, synthesis text is sent only to the server address you specify. **Unauthorized extraction or use of another person's voice is strictly prohibited.** The end user bears full responsibility for any disputes arising from misuse.
+CloneTTS is an on-device offline text-to-speech (TTS) and accessibility reading tool. All local reference audio processing and speech synthesis run strictly offline on your device; no voice data is collected, uploaded, or stored by this app. When you optionally configure a remote PC or third-party OpenAI-compatible / Azure TTS server, synthesis text is sent only to the server address you specify. **When creating custom reference voices, you may only use your own voice or audio with explicit legal authorization from the voice owner. Using this app for impersonation, fraud, deception, defamation, or any infringement of voice or privacy rights is strictly prohibited.** You are solely responsible for the lawful use and any required disclosure or labeling of generated audio.
 
 ### 9. Core Technology & Third-Party Acknowledgements
 This project is made possible by the following open-source projects. We sincerely thank their authors and communities:
@@ -107,7 +107,7 @@ This project is made possible by the following open-source projects. We sincerel
 
 ## 简体中文版
 
-CloneTTS 是一款运行在安卓系统本地的文字转语音 (TTS) 原生引擎。它可以让您在手机上离线克隆所需的声音，并直接使用这个声音来朗读书籍或长文本。无需联网，所有推理计算均在本地完成。
+CloneTTS 是一款运行在安卓系统本地的离线文本转语音 (TTS) 原生引擎。支持通过简短清晰参考音频构建本地自定义朗读音色，并直接用于朗读书籍或长文本。本地推理全程在设备端完成，无需联网。
 
 ### 功能特色
 
@@ -132,6 +132,7 @@ CloneTTS 是一款运行在安卓系统本地的文字转语音 (TTS) 原生引�
   - [参考音频录制与选取指南](docs/CloneTTS%20Reference%20Audio%20Guide.md)
   - [PC 端与第三方 OpenAI 服务端接入指南（中文）](docs/PC端与第三方OpenAI服务端接入指南.md)
   - [PC & OpenAI-Compatible TTS Server Setup Guide (English)](docs/PC_and_OpenAI_Server_Setup_Guide_EN.md)
+- **侧载安全提醒说明**：本软件正式发布于 Google Play 与 GitHub Releases，未上架国内商业应用商店，也未办理国内商业备案。部分国产安卓系统或社交应用在侧载安装或切换系统默认 TTS 引擎时，可能触发常规未备案侧载安全提醒（本软件纯本地离线运行，无广告、无第三方统计 SDK）。如介意此类提示，建议优先通过 Google Play 安装更新，或在专用阅读设备使用。
 
 ### 一、配置必读：电池优化与后台保活
 > **非常重要！必做！**  
@@ -147,7 +148,7 @@ CloneTTS 是一款运行在安卓系统本地的文字转语音 (TTS) 原生引�
 ### 三、如何克隆并添加专属音色
 1. 在最下方的 **“音色管理”** 页面中，点击右上角的 **“⋮ (更多选项)”**，选择 **“添加音色”**。
 2. **提供参考声音**：使用 **录音室采音** 进行高保真采音，或通过 **外部选取** 上传本地音频（时长要求 1~3 秒，单句清晰的无背景音人声）。
-3. **填写发音参考文本**：**一字不差**地填写刚刚录制或上传声音里的纯文本。（文字必须完全匹配，否则发出的声音质量会极度不可视）。
+3. **填写发音参考文本**：**一字不差**地填写刚刚录制或上传声音里的纯文本。（文字必须完全匹配，否则发出的声音质量会大幅下降）。
 4. **算力精度 (num_steps)**：推荐保留默认的 `2` 步以获得最佳速度体验。如果您追求更高音质，可改为 `4`，但合成速度会相应变慢。最大值为 `8`，超过 8 不会有进一步的音质提升。
 5. 点击底部 **保存并启用** 即可。之后在"音色管理"列表点击该卡片即可激活它。
 
@@ -191,7 +192,7 @@ CloneTTS 是一款运行在安卓系统本地的文字转语音 (TTS) 原生引�
 - **Telegram 交流群**：[CloneTTS](https://t.me/CloneTTS)
 
 ### 八、免责声明
-本软件本地音色克隆与离线语音合成均在设备端脱机完成。当您主动配置远程 PC 或第三方 OpenAI 兼容服务端时，仅将待朗读文本发送至您自行填写的服务器地址。**未经版权所有人明确授权，严禁私自提取或滥用他人的声音进行克隆**。对于各种侵权欺诈或非法使用产生的任何纠纷，概由用户个人自行承担，本软件概不负责。
+CloneTTS 是一款纯本地离线运行的文本转语音（TTS）朗读与无障碍辅助工具，所有本地参考音频处理与语音合成均在用户设备端完成，不收集、上传或存储任何用户语音数据。当您主动配置远程 PC 或第三方 OpenAI 兼容 / Azure 服务端时，仅将待朗读文本发送至您自行填写的服务器地址。**添加自定义参考音频时，仅限使用本人声音或已获权利人明确合法授权的音频素材；严禁用于冒充他人、电信诈骗、诽谤误导或侵犯他人声音权与隐私等任何违法违规用途。** 用户应依法对所生成音频的使用范围及必要的显著标识义务承担全部责任，因违规使用产生的一切法律后果由用户自行承担。
 
 ### 九、核心技术与第三方组件致谢 (Acknowledgements)
 本项目的实现离不开以下优秀的开源项目，在此致以诚挚的感谢：

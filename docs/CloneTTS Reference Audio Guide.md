@@ -11,7 +11,9 @@
 
 > 📅 **Last revised: 2026-12-06** (Updated for CloneTTS 0.9.0 · Native 24 kHz audio pipeline / anti-aliased resampling / sample-rate indicator / manual waveform trimming / clean-audio pass-through by default / upward-only RMS & 24 kHz RNNoise)
 
-> This guide is for CloneTTS users. It explains how to select and prepare high-quality reference audio for the best voice cloning results.
+> This guide is for CloneTTS users. It explains how to select and prepare high-quality reference audio for the best custom voice synthesis results.
+>
+> ⚠️ **Responsible Use & Copyright Notice**: Please only use your own voice recordings, audio with explicit legal authorization from the voice owner, or openly licensed (e.g., CC0 / public domain) speech samples as reference audio. Unauthorized use of third-party voices is strictly prohibited.
 
 ---
 
@@ -41,7 +43,7 @@ Many users find that cloning from a high-quality commercial TTS (e.g., neural vo
 - **High-quality synthetic voice (stable baseline)**: Top neural TTS engines produce audio with virtually **zero** room reverb or background noise, allowing the model to extract a clean frequency profile reliably.
 
 **Recommended strategy:**
-- **Pursue maximum realism (preferred)**: Obtain high-quality **dry human voice audio** — cleanly extracted from professional audiobooks or podcasts without background music, or recorded in a walk-in closet (clothes absorb room reflections well) or a quiet car with windows closed, holding your phone close to your mouth.
+- **Pursue maximum realism (preferred)**: Record clean **dry human speech** yourself in a low-reverb spot such as a walk-in closet (clothes absorb room reflections well) or a quiet car with windows closed, holding your phone close to your mouth — or use studio recordings with explicit legal authorization or open-license (CC0 / public domain) voice datasets.
 - **Prioritize convenience and acoustic purity (valid alternative)**: If your environment makes it hard to avoid reverb, or if you simply want a clean, stable voice for reading ebooks, generating a 3–5 second dry audio clip with a top neural TTS as a clean base sample is a safe, low-barrier fallback.
 
 ### 2.2 Keep Emotions Consistent
@@ -75,7 +77,7 @@ Background noise (air conditioner, fan, ambient sounds) will be learned by the m
 
 - ✅ Record indoors in a quiet environment, turn off AC/fans
 - ✅ Use a near-field microphone (phone 20–30 cm from mouth)
-- ✅ Extract from professional audiobook or podcast recordings
+- ✅ Use your own dry recording, authorized studio voice clips, or openly licensed (CC0 / public domain) voice samples
 - ❌ Avoid: outdoor recordings, noisy environments
 - ❌ Avoid: audio with background music
 
@@ -197,7 +199,7 @@ When enabled in the Advanced panel, VAD detects and trims only leading/trailing 
 
 ## Part 7: Quick Start Checklist
 
-1. ✅ Pick a **3–8 second** (ideally **3–6 second**) ultra-clean human voice clip — extracted from dry audiobooks/podcasts, or recorded in a low-reverb spot (walk-in closet or quiet car)
+1. ✅ Pick a **3–8 second** (ideally **3–6 second**) ultra-clean human voice clip — recorded yourself in a low-reverb spot (walk-in closet or quiet car), or sourced from authorized / openly licensed dry recordings
 2. ✅ Check the **sample-rate indicator** on the import screen — prefer **24 kHz** (native pass-through) or **44.1 / 48 kHz** (anti-aliased conversion); avoid 8 kHz phone recordings
 3. ✅ If your recording environment has unavoidable reverb, use a **high-quality neural synthetic dry clip** as a clean baseline
 4. ✅ Keep **emotion consistent** and read a **complete sentence** with steady pace and volume
@@ -215,7 +217,9 @@ When enabled in the Advanced panel, VAD detects and trims only leading/trailing 
 
 > 📅 **最后修订：2026-12-06**（适配 CloneTTS 0.9.0 · 24 kHz 原生声学链路 / 44.1 & 48 kHz 抗混叠无损转换 / 采样率规格提示 / 手动波形裁剪 / 清晰原声默认免加工 / RMS 只升不降 / 24 kHz RNNoise 降噪）
 
-> 本文档面向 CloneTTS 用户，帮助你理解如何挑选和制作高质量的参考音频，以获得最佳的语音克隆效果。
+> 本文档面向 CloneTTS 用户，帮助你理解如何挑选和制作高质量的参考音频，以获得最佳的自定义音色合成效果。
+>
+> ⚠️ **合规与声音权提醒**：请仅使用本人录音、已获权利人明确合法授权的音频素材，或开源合规（如 CC0 / 公共领域许可）的语音样本作为参考音频，严禁未经授权使用他人声音。
 
 ---
 
@@ -245,7 +249,7 @@ CloneTTS 的语音克隆基于 **零样本学习**（Zero-Shot）：模型通过
 - **高质量合成语音（稳定保底）**：顶尖商业 TTS 生成的干声，其物理混响和底噪几乎为零，模型能轻松提取出干净的频率声线，因此不容易翻车。
 
 **【终极指引策略】：**
-- **追求极致生动（首选方案）**：优先获取高质量的**真人干声**——从没有配乐的专业有声书、电台播客中纯净截取；亲自采音时选择衣帽间（挂满衣物可吸收室内回音）或紧闭车窗的安静车内等极低混响环境，手机贴近嘴边（注意防喷麦）录制。
+- **追求极致生动（首选方案）**：优先准备高质量的**真人干声**——在衣帽间（挂满衣物可吸收室内回音）或紧闭车窗的安静车内等极低混响环境亲自采音（手机贴近嘴边并注意防喷麦），或使用已获明确合法授权的录音素材与开源合规语音数据集。
 - **追求省事与纯净音质（有效备选）**：如果物理环境难以避免回音，或只想快速获得清晰稳定的听书音色，用顶级神经 TTS 生成一段 3~5 秒极其明彻的干音作为“纯净底模”，是非常安全稳妥的低门槛替代方案。
 
 ### 2.2 情绪保持一致
@@ -279,7 +283,7 @@ CloneTTS 的语音克隆基于 **零样本学习**（Zero-Shot）：模型通过
 
 - ✅ 在安静的室内录制，关闭空调/风扇
 - ✅ 使用近场麦克风（手机贴近嘴巴 20~30 cm）
-- ✅ 从有声书、播客等专业录音中截取
+- ✅ 使用本人干声录制、已获明确授权的录音素材或开源合规（CC0/公共领域）语音样本
 - ❌ 避免：户外录音、嘈杂环境
 - ❌ 避免：带有背景音乐的音频
 
@@ -401,7 +405,7 @@ App 支持常见音频格式：**WAV、MP3、M4A、FLAC、OGG**。选择任意�
 
 ## 七、快速上手清单
 
-1. ✅ 找一段 **3~8 秒**（**3~6 秒最佳**）极度干净的真人语音（优先从无配乐的有声书、播客截取，或在衣帽间、安静车内等低混响环境自己录音）
+1. ✅ 准备一段 **3~8 秒**（**3~6 秒最佳**）极度干净的真人语音（建议在衣帽间、安静车内等低混响环境自行录制，或使用已获明确授权 / 开源合规的干净干声素材）
 2. ✅ 留意导入页的**采样率规格提示**，优先选用 **24 kHz**（原生直通）或 **44.1 / 48 kHz**（抗混叠无损转换）素材，避免 8 kHz 电话音质
 3. ✅ 若录音环境回音难以避免，可使用**高质量神经合成干声**作为稳定保底替代
 4. ✅ 确保**情绪一致**、**语句完整**，语速和音量平稳自然

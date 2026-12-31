@@ -2,6 +2,18 @@
 
 [English](README.md#english-version) · [简体中文](README.md#简体中文版)
 
+## 0.9.7
+
+- 替换规则新增显式拼音与声调注音语法（如 `{zhang3}史`），推荐用于精确修正多音字读音，兼容全部本地与远程引擎
+- 规则编辑与完整测试弹窗新增一键语音试听（支持未保存规则即时试听），并修复规则导入刷新、禁用态提示与远程音色规则生效问题
+- 优化 Pokka Mini 极短词朗读收尾体验，减少句尾异常续写，并增补常见古官职多音词词典
+- OpenAI 远程源支持自动拉取模型列表与页头一键切换模型，试听参数错误时直接显示服务端详细提示且不再误标离线
+
+- Added explicit `{pinyin+tone}` markup (e.g. `{zhang3}史`) in replacement rules for accurate polyphone overrides across all local and remote engines
+- Added one-tap audio preview in rule edit and trace dialogs (works before saving), and fixed rule import reload, disabled-state notices, and remote voice rule application
+- Improved Pokka Mini short-phrase endings to prevent trailing hallucination and expanded pronunciation coverage for common historical Chinese titles
+- OpenAI remote sources now auto-fetch available models with one-tap model switching in the header, and preview parameter errors surface server details without marking the source offline
+
 ## 0.9.6
 
 - 新建远程来源默认使用 MP3 省流格式，支持随时切换 WAV
